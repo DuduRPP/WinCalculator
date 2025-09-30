@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "WinCalculator (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "WinCalculator (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
