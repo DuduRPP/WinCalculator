@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,35 +15,25 @@ namespace WinCalculator
         [ObservableProperty]
         public partial string Display { get; set; } = "0";
 
-
-        [ObservableProperty]
-        public partial List<CalculatorButton> Buttons { get; set; }
-
-        public MainViewModel()
+        [RelayCommand]
+        public void Append(string value)
         {
-            Buttons =
-            [
-                new("C", "Clear"),
-                new("( )", "Paren"),
-                new("%", "Percent"),
-                new("÷", "Divide"),
-                new("7", "Number"),
-                new("8", "Number"),
-                new("9", "Number"),
-                new("×", "Multiply"),
-                new("4", "Number"),
-                new("5", "Number"),
-                new("6", "Number"),
-                new("-", "Minus"),
-                new("1", "Number"),
-                new("2", "Number"),
-                new("3", "Number"),
-                new("+", "Plus"),
-                new("+/-", "Sign"),
-                new("0", "Number"),
-                new(".", "Dot"),
-                new("=", "Equals")
-            ];
+            Debug.WriteLine($"Append {value}");
+            if (Display == "0")
+            {
+                Display = value;
+            }
+            else
+            {
+                Display += value;
+            }
+            Debug.WriteLine($"Display {Display}");
+        }
+
+        [RelayCommand]
+        public void Clear()
+        {
+            Display = "0";
         }
     }
 }

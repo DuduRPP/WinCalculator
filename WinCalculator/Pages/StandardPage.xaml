@@ -11,29 +11,40 @@
 
     <toolkit:UniformGrid Rows="5" Columns="4" HorizontalAlignment="Center" VerticalAlignment="Center">
         <!-- First Row -->
-        <Button Content="C" Style="{StaticResource ClearButton}"/>
-        <Button Content="( )" Style="{StaticResource OperatorButton}"/>
-        <Button Content="%" Style="{StaticResource OperatorButton}"/>
-        <Button Content="÷" Style="{StaticResource MainOperatorButton}"/>
+        <Button Content="C" Style="{StaticResource ClearButton}" Command="{x:Bind ViewModel.ClearCommand}"/>
+        <Button Content="( )" Style="{StaticResource OperatorButton}" IsEnabled="False"/>
+        <Button Content="%" Style="{StaticResource OperatorButton}" IsEnabled="False"/>
+        <Button Content="÷" Style="{StaticResource MainOperatorButton}" IsEnabled="False"/>
         <!-- Second Row -->
-        <Button Content="7" Style="{StaticResource BaseButton}"/>
-        <Button Content="8" Style="{StaticResource BaseButton}"/>
-        <Button Content="9" Style="{StaticResource BaseButton}"/>
-        <Button Content="×" Style="{StaticResource MainOperatorButton}"/>
+        <Button Content="7" Style="{StaticResource BaseButton}" 
+                Command="{x:Bind ViewModel.AppendCommand}" CommandParameter="7"/>
+        <Button Content="8" Style="{StaticResource BaseButton}" 
+                Command="{x:Bind ViewModel.AppendCommand}" CommandParameter="8"/>
+        <Button Content="9" Style="{StaticResource BaseButton}"
+                Command="{x:Bind ViewModel.AppendCommand}" CommandParameter="9"/>
+        <Button Content="×" Style="{StaticResource MainOperatorButton}" IsEnabled="False"/>
         <!-- Third Row -->
-        <Button Content="4" Style="{StaticResource BaseButton}"/>
-        <Button Content="5" Style="{StaticResource BaseButton}"/>
-        <Button Content="6" Style="{StaticResource BaseButton}"/>
-        <Button Content="−" Style="{StaticResource MainOperatorButton}"/>
+        <Button Content="4" Style="{StaticResource BaseButton}"
+                Command="{x:Bind ViewModel.AppendCommand}" CommandParameter="4"/>
+        <Button Content="5" Style="{StaticResource BaseButton}"
+                Command="{x:Bind ViewModel.AppendCommand}" CommandParameter="5"/>
+        <Button Content="6" Style="{StaticResource BaseButton}"
+                Command="{x:Bind ViewModel.AppendCommand}" CommandParameter="6"/>
+        <Button Content="−" Style="{StaticResource MainOperatorButton}" IsEnabled="False"/>
         <!-- Fourth Row -->
-        <Button Content="1" Style="{StaticResource BaseButton}"/>
-        <Button Content="2" Style="{StaticResource BaseButton}"/>
-        <Button Content="3" Style="{StaticResource BaseButton}"/>
-        <Button Content="+" Style="{StaticResource MainOperatorButton}"/>
+        <Button Content="1" Style="{StaticResource BaseButton}"
+                Command="{x:Bind ViewModel.AppendCommand}" CommandParameter="1"/>
+        <Button Content="2" Style="{StaticResource BaseButton}"
+                Command="{x:Bind ViewModel.AppendCommand}" CommandParameter="2"/>
+        <Button Content="3" Style="{StaticResource BaseButton}"
+                Command="{x:Bind ViewModel.AppendCommand}" CommandParameter="3"/>
+        <Button Content="+" Style="{StaticResource MainOperatorButton}"  IsEnabled="False"/>
         <!-- Fifth Row -->
-        <Button Content="+/-" Style="{StaticResource BaseButton}"/>
-        <Button Content="0" Style="{StaticResource BaseButton}"/>
-        <Button Content="." Style="{StaticResource BaseButton}"/>
-        <Button Content="=" Style="{StaticResource EqualButton}"/>
+        <Button Content="+/-" Style="{StaticResource BaseButton}"  IsEnabled="False"/>
+        <Button Content="0" Style="{StaticResource BaseButton}" 
+                Command="{x:Bind ViewModel.AppendCommand}" CommandParameter="0"/>
+        <Button Content="." Style="{StaticResource BaseButton}"
+                Command="{x:Bind ViewModel.AppendCommand}" CommandParameter="."/>
+        <Button Content="=" Style="{StaticResource EqualButton}"  IsEnabled="False"/>
     </toolkit:UniformGrid>
 </Page>

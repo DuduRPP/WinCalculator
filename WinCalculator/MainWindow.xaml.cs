@@ -28,6 +28,7 @@ namespace WinCalculator
         public MainWindow()
         {
             InitializeComponent();
+            this.AppWindow.MoveAndResize(new Windows.Graphics.RectInt32(100, 100, 495, 1100));
             CalculatorFrame.Navigate(typeof(StandardPage), ViewModel);
         }
 

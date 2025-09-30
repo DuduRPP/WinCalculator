@@ -23,9 +23,21 @@ namespace WinCalculator.Pages
     /// </summary>
     public sealed partial class StandardPage : Page
     {
+        public MainViewModel ViewModel { get; private set; }
+
         public StandardPage()
         {
             InitializeComponent();
+        }
+
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+            if (e.Parameter is MainViewModel vm)
+            {
+                ViewModel = vm;
+                DataContext = ViewModel;
+            }
+            base.OnNavigatedTo(e);
         }
     }
 }

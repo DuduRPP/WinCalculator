@@ -15,18 +15,14 @@
 
     <Grid Padding="20">
         <Grid.RowDefinitions>
+            <RowDefinition Height="1*" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
+            <RowDefinition Height="2*" />
         </Grid.RowDefinitions>
 
         <TextBlock
-            Text="{x:Bind ViewModel.Display}"
-            TextWrapping="Wrap"
-            FontSize="24"
-            FontWeight="Bold"
-            HorizontalAlignment="Right"
-            Margin="0,0,0,20" />
+            Text="{x:Bind ViewModel.Display, Mode=OneWay}"
+            Style="{StaticResource DisplayTextBlockStyle}" />
 
         <TextBlock
             Grid.Row="1"
